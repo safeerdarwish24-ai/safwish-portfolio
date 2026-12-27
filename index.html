@@ -2,22 +2,43 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<title>Safwish | Portfolio</title>
+<title>DarwishLab | Safeer Ahmad Darwish — Portfolio</title>
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Caveat&display=swap">
+<meta name="description" content="DarwishLab — curated portfolio notebook of Safeer Ahmad Darwish (Safwish).">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Lora:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&display=swap">
 <link rel="stylesheet" href="css/app.css">
 </head>
 <body class="is-shut">
+<header id="siteHeader" class="frame-chrome">
+  <button type="button" class="brand" data-nav="home" aria-label="Safeer home">
+    <span class="brand-mark">Safeer</span>
+  </button>
+  <div class="menu-wrap">
+    <button id="menuToggle" type="button" class="menu-toggle" aria-expanded="false" aria-controls="siteMenu" aria-haspopup="menu" aria-label="Toggle navigation menu">
+      <span class="menu-icon" aria-hidden="true"><span></span><span></span></span>
+      <span class="menu-label">Menu</span>
+    </button>
+    <nav id="siteMenu" class="site-menu" aria-label="Portfolio navigation" aria-hidden="true">
+      <button type="button" role="menuitem" data-nav="open" tabindex="-1"><span class="mi-idx" aria-hidden="true">01</span><span class="mi-label">Notebook</span></button>
+      <button type="button" role="menuitem" data-nav="work" tabindex="-1"><span class="mi-idx" aria-hidden="true">02</span><span class="mi-label">Work</span></button>
+      <button type="button" role="menuitem" data-nav="contact" tabindex="-1"><span class="mi-idx" aria-hidden="true">03</span><span class="mi-label">Contact</span></button>
+      <button type="button" role="menuitem" data-nav="overview" tabindex="-1"><span class="mi-idx" aria-hidden="true">04</span><span class="mi-label">Overview</span></button>
+    </nav>
+  </div>
+</header>
+
 <div id="desk">
   <div id="dim"></div>
-  <div id="hint" class="hit"></div>
-  <div id="book" class="hit" tabindex="0" role="button" aria-label="Open the diary"><div id="lift"></div></div>
+  <div id="hint"></div>
+  <div id="book" tabindex="0" role="button" aria-label="Open portfolio notebook"><div id="lift"></div></div>
   <div id="stamp" class="stamp"></div>
-  <div id="flat">
+  <div id="flat" data-rule="plain" data-type="editorial">
     <div id="base"><div id="slotR" class="pslot right"></div></div>
     <div id="tailPlain"></div>
     <div id="tailOpen"></div>
-    <div id="tailHit" role="button" aria-label="Turn to the latest page" title="latest page"></div>
+    <div id="tailHit" role="button" tabindex="0" aria-label="Turn to contents" title="Contents"></div>
     <div id="ribR"></div>
     <div id="tailShut"></div>
     <div id="leaf"><div id="front"><div id="stampFlat" class="stamp"></div></div><div id="back"><div id="slotL" class="pslot left"></div></div></div>
@@ -29,34 +50,64 @@
       <div id="tDrop"><div id="tFlap"><div id="tFlapPaper" class="paper"></div></div></div>
       <div id="tCurl"><div id="tCurlG"></div></div>
     </div>
-    <div id="look" hidden></div>
+    <div id="look" hidden role="dialog" aria-label="Notebook appearance and navigation"></div>
   </div>
 </div>
-<div id="fx"></div>
-<div id="zoom" class="hit" hidden>
+
+<footer id="siteFooter" class="frame-chrome">
+  <span class="foot-bio">DarwishLab &middot; curated read-only notebook</span>
+  <div id="footWork" class="foot-work" aria-label="Selected work"></div>
+  <button type="button" class="foot-contact" data-nav="contact">get in touch</button>
+</footer>
+
+<section id="overview" hidden role="dialog" aria-modal="true" aria-labelledby="ovTitle">
+  <div id="ovDim"></div>
+  <div id="ovSheet">
+    <div class="ov-top">
+      <span class="ov-eyebrow">Darwish / DarwishLab</span>
+      <button id="ovClose" type="button">back to desk</button>
+    </div>
+    <h1 id="ovTitle">Safeer Ahmad Darwish</h1>
+    <p id="ovBio" class="ov-bio"></p>
+    <div class="ov-section">
+      <h2>selected work</h2>
+      <div id="ovWork" class="ov-grid"></div>
+    </div>
+    <div class="ov-section">
+      <h2>contact</h2>
+      <div id="ovContact" class="ov-links"></div>
+    </div>
+  </div>
+</section>
+
+<div id="zoom" hidden role="dialog" aria-modal="true" aria-labelledby="zTitle">
   <div id="zDim"></div>
-  <div id="zCard"><img id="zImg" alt="" draggable="false"></div>
-  <div id="zNote">
-    <textarea id="zField" rows="2" maxlength="280" placeholder="add a note" aria-label="Note"></textarea>
-    <div id="zBar"><input id="zDate" type="date" aria-label="Day of this win"><span id="zCount"></span><button id="zDel" type="button">tear it out</button><span id="zSure" hidden>remove this win? <button id="zYes" type="button">yes</button> <button id="zNo" type="button">no</button></span></div>
+  <div id="zCard">
+    <img id="zImg" alt="" draggable="false" hidden>
+    <div id="zPlate" hidden></div>
+  </div>
+  <div id="zMeta">
+    <div id="zHead">
+      <span id="zEyebrow"></span>
+      <span id="zYear"></span>
+    </div>
+    <h2 id="zTitle"></h2>
+    <p id="zSummary"></p>
+    <div id="zTags"></div>
+    <div id="zBar">
+      <a id="zLink" target="_blank" rel="noopener noreferrer" hidden></a>
+      <button id="zClose" type="button">close</button>
+    </div>
   </div>
 </div>
-<div id="write" class="hit" hidden>
-  <div id="wCard">
-    <div id="wTitle">What went well?</div>
-    <img id="wPic" alt="" hidden>
-    <textarea id="wField" rows="3" maxlength="280" aria-label="What went well?"></textarea>
-    <div id="wHelp">enter keeps it &middot; esc puts it away &middot; a picture can be pasted in</div>
-  </div>
-</div>
-<div id="hello" class="hit" hidden>
+
+<div id="hello" hidden>
+  <div class="h-eyebrow">DarwishLab</div>
   <div id="hTitle">hello.</div>
   <p>I&rsquo;m <b>Safeer Ahmad Darwish</b>. Welcome to my world. Turn the pages to discover who I am, what I create, and where I&rsquo;m heading.</p>
-  <div id="hCovers" class="hopts" aria-label="Cover colour"></div>
-  <div id="hGo"><button id="hMain" type="button">open portfolio</button><button id="hSkip" type="button" hidden>just open it</button></div>
+  <div id="hCovers" class="hopts" role="group" aria-label="Cover colour"></div>
+  <div id="hGo"><button id="hMain" type="button">open portfolio</button></div>
 </div>
-<input id="pick" type="file" accept=".json,application/json" hidden>
-<input id="pics" type="file" accept="image/*" multiple hidden>
 <script type="module" src="js/app.js"></script>
 </body>
 </html>
